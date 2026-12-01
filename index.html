@@ -1,67 +1,116 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conectando Contigo | Humano Seguros</title><style>
-:root{--cyan:#00BBEC;--cyan-d:#0098c4;--cyan-l:#e6f8fd;--navy:#0b3a55;--gray:#5a7384;--line:#d3e7ef}
-*{box-sizing:border-box}body{margin:0;background:#eef8fc;font-family:Arial,sans-serif;color:var(--navy)}
-main{max-width:470px;margin:28px auto;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 16px 60px #00bbec30}
-header{background:#fff;padding:26px 28px 0;text-align:center;border-top:8px solid var(--cyan)}
-.logo{display:block;width:170px;max-width:55%;margin:0 auto 10px}
-small{font-size:11px;letter-spacing:2px;color:var(--cyan-d);font-weight:bold}
-.hero{background:linear-gradient(160deg,#27cdf5,#00bbec 55%,#0098c4);margin:18px -28px 0;padding:18px 28px 26px;color:#fff}
-.hero h1{font-family:Georgia,serif;font-weight:normal;font-size:32px;margin:0 0 6px}
-.hero p{color:#e6f8fd;font-size:14px;font-style:italic;margin:0}
-svg{width:100%;max-width:250px;height:150px}
-section{padding:28px;text-align:center}
-h2{font-family:Georgia,serif;font-size:26px;font-weight:normal;margin:18px 0;color:var(--navy)}
-p{line-height:1.6;color:var(--gray);font-size:15px}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:15px;background:var(--cyan);color:#fff;font-weight:bold;width:100%;margin-top:12px}
-button:hover:not(:disabled){background:var(--cyan-d)}button:disabled{opacity:.45;cursor:default}
-.choice{background:#fff;color:var(--navy);border:1px solid var(--line);text-align:left;font-weight:normal}
-.choice:hover:not(:disabled){background:var(--cyan-l)}
-.choice.active{background:var(--cyan-l);border:2px solid var(--cyan)}
-.steps{display:flex;gap:6px}.steps i{height:4px;flex:1;background:#e3eef3;border-radius:4px}.steps i.on{background:var(--cyan)}
-.stars{display:flex;justify-content:center;gap:4px}.stars button{background:none;color:#c9dde6;font-size:36px;padding:2px;width:auto;margin:0}.stars button:hover:not(:disabled){background:none}.stars button.on{color:var(--cyan)}
-label{display:block;text-align:left;font-size:13px;font-weight:bold;color:var(--navy);margin:16px 0 6px}
-input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;color:var(--navy);resize:vertical}
-input:focus,textarea:focus{outline:2px solid var(--cyan);border-color:var(--cyan)}
-footer{border-top:1px solid #e3eef3;padding:18px;text-align:center;font-size:11px;color:#6d8594}
-.note{font-size:12px;color:#6d8594}
-.check{background:var(--cyan-l);border-radius:50%;width:90px;height:90px;margin:auto;display:grid;place-items:center;font-size:48px;color:var(--cyan)}
-.secondary{background:#fff;border:1px solid var(--cyan);color:var(--cyan-d)}.secondary:hover:not(:disabled){background:var(--cyan-l)}
-@media(max-width:500px){main{margin:0;border-radius:0;min-height:100vh}}
-</style></head><body><main><header>
-<img class="logo" alt="Humano Seguros" src="data:image/png;base64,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">
-<small>EXPERIENCIA Y RELACIONES PSS</small>
-<div class="hero"><svg viewBox="0 0 300 180" aria-label="Obsequio con lazo"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#cdeffa"/></linearGradient><linearGradient id="s"><stop stop-color="#0098c4"/><stop offset=".5" stop-color="#27cdf5"/><stop offset="1" stop-color="#0098c4"/></linearGradient></defs><circle cx="150" cy="90" r="79" fill="none" stroke="#fff" opacity=".35"/><circle cx="150" cy="90" r="88" fill="none" stroke="#fff" opacity=".2"/><g fill="#fff" opacity=".8"><circle cx="48" cy="55" r="3"/><circle cx="248" cy="42" r="2"/><circle cx="73" cy="140" r="2"/><circle cx="238" cy="139" r="3"/></g><ellipse cx="150" cy="160" rx="72" ry="7" fill="#06607f" opacity=".35"/><rect x="92" y="81" width="116" height="76" rx="5" fill="url(#b)"/><rect x="140" y="81" width="20" height="76" fill="url(#s)"/><rect x="83" y="65" width="134" height="27" rx="4" fill="#fff"/><rect x="139" y="65" width="22" height="27" fill="url(#s)"/><path d="M150 65 C93 62 98 15 124 34 Q141 48 150 65 M150 65 C207 62 202 15 176 34 Q159 48 150 65 M150 65 Q135 88 117 101 M150 65 Q165 88 183 101" stroke="url(#s)" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="150" cy="65" r="8" fill="#0098c4"/></svg>
-<h1>Conectando Contigo</h1><p>Hay detalles que fortalecen grandes relaciones.</p></div></header>
-<section id="content"></section>
-<footer>Humano Seguros · Experiencia y Relaciones PSS</footer></main>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detalle de agradecimiento - Humano Seguros</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; color: #222; }
+  .card { max-width: 600px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  h1 { font-size: 22px; color: #00838f; margin-top: 0; }
+  p.intro { color: #555; font-size: 14px; }
+  .pregunta { font-weight: bold; margin: 20px 0 8px; display: block; }
+  input[type=text], textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; box-sizing: border-box; }
+  textarea { min-height: 90px; resize: vertical; }
+  .opcion { display: block; margin: 6px 0; font-size: 15px; cursor: pointer; }
+  .estrellas { direction: rtl; display: inline-flex; }
+  .estrellas input { display: none; }
+  .estrellas label { font-size: 36px; color: #ccc; cursor: pointer; padding: 0 3px; }
+  .estrellas input:checked ~ label,
+  .estrellas label:hover,
+  .estrellas label:hover ~ label { color: #f5a623; }
+  button { margin-top: 24px; background: #00838f; color: #fff; border: none; padding: 12px 24px; border-radius: 6px; font-size: 16px; cursor: pointer; width: 100%; }
+  button:disabled { background: #999; cursor: not-allowed; }
+  #mensaje { margin-top: 16px; font-weight: bold; text-align: center; }
+  .ok { color: #2e7d32; }
+  .error { color: #c62828; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Detalle de agradecimiento - Humano Seguros</h1>
+  <p class="intro">Por favor, completa los siguientes datos. Gracias por tu colaboración.</p>
+
+  <form id="formulario">
+
+    <label class="pregunta" for="nombre">Nombre completo</label>
+    <input type="text" id="nombre" name="nombre" required>
+
+    <label class="pregunta" for="codigo">Código Prestador</label>
+    <input type="text" id="codigo" name="codigo" required>
+
+    <span class="pregunta">¿Nuestro detalle llegó a usted?</span>
+    <p class="intro">Nos gustaría confirmar que lo ha recibido.</p>
+    <label class="opcion"><input type="radio" name="recibido" value="Sí, lo recibí personalmente" required> Sí, lo recibí personalmente</label>
+    <label class="opcion"><input type="radio" name="recibido" value="Fue recibido por mi equipo"> Fue recibido por mi equipo</label>
+    <label class="opcion"><input type="radio" name="recibido" value="Aún no lo he recibido"> Aún no lo he recibido</label>
+
+    <span class="pregunta">Su experiencia nos importa</span>
+    <p class="intro">¿Cómo valora este detalle de agradecimiento de parte de Humano Seguros?</p>
+    <div class="estrellas">
+      <input type="radio" id="e5" name="valoracion" value="5" required><label for="e5">★</label>
+      <input type="radio" id="e4" name="valoracion" value="4"><label for="e4">★</label>
+      <input type="radio" id="e3" name="valoracion" value="3"><label for="e3">★</label>
+      <input type="radio" id="e2" name="valoracion" value="2"><label for="e2">★</label>
+      <input type="radio" id="e1" name="valoracion" value="1"><label for="e1">★</label>
+    </div>
+
+    <label class="pregunta" for="comentario">Comentario</label>
+    <textarea id="comentario" name="comentario"></textarea>
+
+    <button type="submit" id="boton">Enviar</button>
+  </form>
+
+  <div id="mensaje"></div>
+</div>
+
 <script>
-// PEGUE AQUÍ la URL del flujo de Power Automate ("HTTP POST URL"). Si queda vacía, funciona en modo demostración (no envía nada).
-const ENDPOINT='';
-let stage=0,nombre='',codigo='',received='',rating=0,comment='',sent=false;
-const recibidoTxt={yes:'Sí, lo recibió personalmente',other:'Lo recibió su equipo',no:'Aún no lo ha recibido'};
-function enviar(){
-if(sent||!ENDPOINT)return;sent=true;
-const datos={fecha:new Date().toISOString(),nombre:nombre.trim(),codigoPrestador:codigo.trim(),recibido:recibidoTxt[received]||'',valoracion:received==='no'?'':rating,comentario:comment.trim()};
-try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(datos)}).catch(()=>{sent=false})}catch(e){sent=false}
-}
-const c=document.getElementById('content');
-const options=[['yes','Sí, lo recibí personalmente'],['other','Fue recibido por mi equipo'],['no','Aún no lo he recibido']];
-const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-function render(){
-let h=stage<4?'<div class="steps">'+[0,1,2,3].map(i=>'<i class="'+(i<=stage?'on':'')+'"></i>').join('')+'</div>':'';
-if(stage===0)h+='<p class="note">BIENVENIDO</p><h2>Identifíquese para comenzar</h2><p>Por favor complete sus datos para continuar.</p><label for="nombre">Nombre completo</label><input id="nombre" type="text" autocomplete="name" placeholder="Ej. Juan Pérez" value="'+esc(nombre)+'" oninput="nombre=this.value;check()"><label for="codigo">Código Prestador</label><input id="codigo" type="text" inputmode="numeric" placeholder="Ej. 123456" value="'+esc(codigo)+'" oninput="codigo=this.value;check()"><button id="start" disabled onclick="go(1)">Continuar →</button>';
-if(stage===1)h+='<p class="note">UN DETALLE ESPECIAL PARA USTED</p><h2>Estimado(a) '+esc(nombre.trim())+'</h2><p class="note">Código Prestador: '+esc(codigo.trim())+'</p><p>En Humano Seguros nos sentimos agradecidos de contar con usted como parte de nuestra red de prestadores.</p><p>Hoy queremos hacerle llegar este presente como una muestra de nuestro aprecio y gratitud por acompañarnos y ser parte de nuestra historia.</p><p>Gracias por confiar en nosotros y permitirnos seguir construyendo juntos.</p><button onclick="go(2)">Descubrir mi detalle →</button>';
-if(stage===2)h+='<h2>¿Nuestro detalle llegó a usted?</h2><p>Nos gustaría confirmar que lo ha recibido.</p>'+options.map(o=>'<button class="choice '+(received===o[0]?'active':'')+'" onclick="choose(\''+o[0]+'\')">'+(received===o[0]?'◉':'○')+' &nbsp; '+o[1]+'</button>').join('')+'<button '+(!received?'disabled':'')+' onclick="go(received===\'no\'?4:3)">Continuar</button>';
-if(stage===3)h+='<h2>Su experiencia nos importa</h2><p>¿Cómo valora este detalle de agradecimiento de parte de Humano Seguros?</p><div class="stars">'+[1,2,3,4,5].map(i=>'<button aria-label="'+i+' estrellas" class="'+(i<=rating?'on':'')+'" onclick="rate('+i+')">★</button>').join('')+'</div><p class="note">'+['Seleccione su valoración','Poco satisfactorio','Algo satisfactorio','Moderadamente satisfactorio','Muy satisfactorio','Sumamente satisfactorio'][rating]+'</p><textarea id="comment" rows="3" placeholder="Si lo desea, déjenos un mensaje..." oninput="comment=this.value"></textarea><button onclick="go(4)">Finalizar experiencia</button><p class="note">Su valoración es voluntaria y no condiciona ningún servicio.</p>';
-if(stage===4)h+='<div class="check">✓</div><h2>'+(received==='no'?'Gracias por informarnos':'¡Gracias por conectar con nosotros!')+'</h2><p>'+(received==='no'?'En una implementación real, nuestro equipo recibiría una alerta para dar seguimiento.':'Seguimos construyendo relaciones que trascienden, porque para nosotros cada prestador cuenta.')+'</p><p><em>Más cerca de usted, siempre.</em></p><button class="secondary" onclick="resetDemo()">Reiniciar demostración</button>';
-c.innerHTML=h;
-if(stage===3)document.getElementById('comment').value=comment;
-if(stage===0)check();
-}
-function check(){const b=document.getElementById('start');if(b)b.disabled=!(nombre.trim().length>1&&codigo.trim().length>0)}
-function go(n){stage=n;if(n===4)enviar();render()}
-function choose(v){received=v;render()}
-function rate(v){rating=v;render()}
-function resetDemo(){stage=0;nombre='';codigo='';received='';rating=0;comment='';sent=false;render()}
-render();
-</script></body></html>
+const URL_FLUJO = "PEGA_AQUI_LA_URL";
+
+document.getElementById("formulario").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const boton = document.getElementById("boton");
+  const mensaje = document.getElementById("mensaje");
+  const form = e.target;
+
+  const recibido = form.querySelector('input[name="recibido"]:checked');
+  const valoracion = form.querySelector('input[name="valoracion"]:checked');
+
+  const datos = {
+    nombre_completo: form.nombre.value.trim(),
+    codigo_prestador: form.codigo.value.trim(),
+    recibido: recibido ? recibido.value : "",
+    valoracion: valoracion ? valoracion.value : "",
+    comentario: form.comentario.value.trim()
+  };
+
+  boton.disabled = true;
+  boton.textContent = "Enviando...";
+  mensaje.textContent = "";
+  mensaje.className = "";
+
+  try {
+    await fetch(URL_FLUJO, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify(datos)
+    });
+
+    mensaje.textContent = "Gracias, su respuesta fue enviada.";
+    mensaje.className = "ok";
+    form.reset();
+  } catch (error) {
+    mensaje.textContent = "No se pudo enviar. Inténtelo de nuevo.";
+    mensaje.className = "error";
+  } finally {
+    boton.disabled = false;
+    boton.textContent = "Enviar";
+  }
+});
+</script>
+
+</body>
+</html>
